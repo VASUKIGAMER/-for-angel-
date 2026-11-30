@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A Little Piece of My Heart</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--mid:#12071F;--aub:#2A1042;--mul:#5A2350;--rose:#D98BA6;--blush:#F6C9D3;--gold:#E8B4A0;--champ:#F3DDB2;--ivory:#FFF4EA;--lab:#E7B6C8;--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--mid);overflow:hidden;color:var(--ivory);font-family:var(--sans);font-weight:300}
+button{background:none;border:0;padding:0;color:inherit;cursor:pointer;font-family:inherit}button:focus-visible{outline:2px solid var(--champ);outline-offset:6px;border-radius:50%}
+#bg{position:fixed;inset:0;background:radial-gradient(ellipse 75% 40% at 50% 108%,rgba(217,139,166,.38),transparent 70%),radial-gradient(ellipse 60% 50% at 50% 38%,rgba(90,35,80,.6),transparent 72%),linear-gradient(#12071F,#1f0c36 60%,#2A1042)}
+#dust{position:fixed;inset:0;width:100%;height:100%}
+.bk{position:fixed;border-radius:50%;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(30px,-40px)}}
+.scene{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity 1.6s,visibility 1.6s}.scene.on{opacity:1;visibility:visible}
+@keyframes fade{to{opacity:1}}
+/* act I */
+#lead{position:absolute;left:50%;top:38%;width:min(80vw,340px);aspect-ratio:1;opacity:0}
+.scene.on #lead{animation:born 5s ease-out forwards,breathe 6s 5s ease-in-out infinite}
+@keyframes born{from{opacity:0;transform:translate(-50%,-50%) scale(.08)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes breathe{0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}50%{opacity:.92;transform:translate(-50%,-50%) scale(1.07)}}
+#lead.bloom{animation:bloom 1.8s ease-in forwards!important}@keyframes bloom{to{transform:translate(-50%,-50%) scale(7);opacity:0}}
+#lead{transform:translate(-50%,-50%)}
+.line{position:absolute;left:50%;top:60%;width:min(86vw,700px);transform:translateX(-50%);margin:0;text-align:center;font:italic 300 clamp(26px,4.6vw,38px)/1.4 var(--serif);text-shadow:0 0 30px rgba(217,139,166,.4);opacity:0}
+.hint{position:absolute;left:0;right:0;top:77%;text-align:center;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--blush);opacity:0}
+.scene.on .line{animation:fade 3s 3s forwards}.scene.on .hint{animation:fade 3s 6.5s forwards}
+#flash{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(circle,#FFF4EA,#F6C9D3 40%,#D98BA6 80%);opacity:0;transition:opacity 1.2s}#flash.on{opacity:.85}
+/* act II */
+.st{position:absolute;width:var(--S,130px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;filter:brightness(.92) saturate(1.2);transition:filter 1s,transform .8s}
+.scene.on .st{animation:fade 2.4s var(--d) forwards}.st:hover{transform:translate(-50%,-50%) scale(1.1);filter:brightness(1.1)}
+.st.lit{filter:brightness(1.05)}.st.active{filter:brightness(1.35) drop-shadow(0 0 16px rgba(246,201,211,.7));transform:translate(-50%,-50%) scale(1.12)}
+.num{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font:italic 300 20px var(--serif);color:var(--champ);pointer-events:none}
+#thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 3s 1s}.scene.on #thread{opacity:1}
+#thread path{fill:none;stroke:var(--champ);stroke-opacity:.6;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1 9}
+#panel{position:absolute;left:50%;bottom:9%;transform:translate(-50%,16px);width:min(760px,90vw);max-height:56vh;overflow:auto;padding:34px 52px;border-radius:22px;border:1px solid rgba(246,201,211,.38);background:rgba(255,244,234,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 70px rgba(217,139,166,.2);text-align:center;opacity:0;visibility:hidden;transition:opacity 1s,transform 1s,visibility 1s}
+#panel.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#panel h3{margin:0;font-size:11px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--champ)}
+
+#next{position:absolute;left:0;right:0;bottom:3%;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--blush);opacity:0;visibility:hidden;transition:opacity 2s,visibility 2s}#next.show{opacity:1;visibility:visible}
+/* act III */
+#s3{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+#cl{width:min(78vw,430px);height:auto;overflow:visible}
+#cl path{fill:none;stroke:var(--gold);stroke-opacity:.8;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.scene.on #cl path{animation:draw 2.2s var(--d) forwards}@keyframes draw{to{stroke-dashoffset:0}}
+#cl g{opacity:0}.scene.on #cl g{animation:fade 2.4s var(--d) forwards}
+.tt{margin:6px 0 14px;font:italic 300 15px var(--serif);letter-spacing:.28em;text-transform:uppercase;color:var(--lab);opacity:0;transition:opacity 3s}
+#fin{position:relative;width:min(90vw,680px);height:clamp(240px,36vh,320px)}.beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:opacity 2s,visibility 2s}.beat.in{opacity:1;visibility:visible}
+.fl{margin:0 0 12px;font:italic 300 clamp(18px,3vw,27px)/1.5 var(--serif);text-shadow:0 0 28px rgba(217,139,166,.35)}.beat.last .fl{font-size:clamp(24px,4.4vw,36px);color:var(--champ)}.tt.in{opacity:1}
+#dawn{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 50% 115%,rgba(243,221,178,.6),rgba(232,180,160,.4) 38%,rgba(217,139,166,.18) 60%,transparent 75%);opacity:0;transition:opacity 40s ease-in}#dawn.on{opacity:1}
+#replay{position:absolute;left:0;right:0;bottom:3%;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--blush);opacity:0;visibility:hidden;transition:opacity 2s,visibility 2s}#replay.show{opacity:1;visibility:visible}
+#px p{margin:16px 0 0;font:italic 300 clamp(16px,2.3vw,21px)/1.6 var(--serif)}#px p:first-child{margin-top:18px}
+@media(max-width:700px){.st{--S:100px}#panel{padding:24px 20px;bottom:7%}#next{bottom:2%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="bloom"><stop offset="0" stop-color="#FFF4EA" stop-opacity=".9"/><stop offset=".12" stop-color="#F6C9D3" stop-opacity=".55"/><stop offset=".35" stop-color="#E8B4A0" stop-opacity=".2"/><stop offset=".7" stop-color="#D98BA6" stop-opacity=".07"/><stop offset="1" stop-color="#D98BA6" stop-opacity="0"/></radialGradient>
+<filter id="fb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<filter id="fg" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="5"/></filter>
+<symbol id="star" viewBox="-100 -100 200 200" overflow="visible"><circle r="100" fill="url(#bloom)"/><circle r="36" fill="none" stroke="#F6C9D3" stroke-opacity=".22"/><circle r="62" fill="none" stroke="#F6C9D3" stroke-opacity=".1"/><g filter="url(#fb)"><path d="M0-100Q4-4 100 0Q4 4 0 100Q-4 4-100 0Q-4-4 0-100Z" fill="#FFF4EA" fill-opacity=".9"/><path transform="rotate(45) scale(.5)" d="M0-100Q5-5 100 0Q5 5 0 100Q-5 5-100 0Q-5-5 0-100Z" fill="#F6C9D3" fill-opacity=".55"/></g><circle r="16" fill="#F3DDB2" filter="url(#fg)" opacity=".9"/><circle r="4.2" fill="#FFF4EA"/></symbol>
+</defs></svg>
+<div id="bg"></div><div id="dawn"></div><canvas id="dust" aria-hidden="true"></canvas><div id="flash"></div>
+
+<main>
+<section class="scene on" id="s1" aria-label="Act one">
+<button id="lead" aria-label="Follow the little light"></button>
+<p class="line" id="line"></p><p class="hint" id="hint"></p>
+</section>
+
+<section class="scene" id="s2" aria-label="Act two" aria-hidden="true">
+<svg id="thread" aria-hidden="true"><path d=""/></svg>
+<div id="stars"></div>
+<div id="panel" role="region" aria-live="polite"><h3 id="pt"></h3><div id="px"></div></div>
+<button id="next">continue</button>
+</section>
+
+<section class="scene" id="s3" aria-label="Act three" aria-hidden="true">
+<svg id="cl" viewBox="0 0 600 300" aria-hidden="true">
+<path pathLength="1" style="--d:.6s" d="M90 230 L300 70 L510 210"/>
+<path pathLength="1" style="--d:1.6s" d="M90 230 L300 165 L510 210"/>
+<path pathLength="1" style="--d:2.2s" d="M300 70 L300 165"/>
+<g style="--d:.3s" transform="translate(90 230)"><use href="#star" x="-50" y="-50" width="100" height="100"/></g>
+<g style="--d:.8s" transform="translate(300 70)"><use href="#star" x="-60" y="-60" width="120" height="120"/></g>
+<g style="--d:1.3s" transform="translate(510 210)"><use href="#star" x="-50" y="-50" width="100" height="100"/></g>
+<g style="--d:3.6s" transform="translate(300 165)"><use href="#star" x="-34" y="-34" width="68" height="68"/></g>
+</svg>
+<p class="tt" id="tt">A Little Piece of My Heart</p>
+<div id="fin"></div>
+<button id="replay">replay</button>
+</section>
+</main>
+
+<script>
+/* ===== EDIT YOUR WORDS HERE (only the text inside the quotes) ===== */
+const CONTENT={
+ act1:{line:"I think I owe someone a little more than words…",hint:"Follow the little light."},
+ stars:[
+  {title:"What I should have understood",text:"You weren’t trying to annoy me. You were just being yourself, talking to me, teasing me, and being the Angel I know. I should have understood that instead of saying something that made you feel otherwise."},
+  {title:"What I never wanted you to feel",text:"I never wanted you to feel like talking to me, teasing me, or simply being yourself was somehow too much. Your little dramas, your endless stories, your playful ways of annoying me (which, let’s be honest, I secretly find adorable) — they’re all parts of you that make you you.\n\nI don’t want you to ever hold back your personality because of something careless I said. You were never the problem, Angel. My choice of words was."},
+  {title:"What I’ll genuinely try to do better",text:"I’ll try to be more thoughtful with my words, especially when I don’t mean for them to hurt. I want to understand you before I react, and appreciate the little things instead of taking them for granted.\n\nI know a beautiful apology doesn’t erase a careless moment. So I won’t just say I’ll do better — I’ll try to show you.\n\nYou deserve to feel comfortable being completely yourself around me. Always."}
+ ],
+ final:[
+  ["I’m not asking you to stop being upset, Angel.","I just hope you never mistake one careless sentence of mine for the way I truly feel about you."],
+  ["I love the way you talk, the way you tease me, the little dramas, the unexpected stories, and that smile which could make even an ordinary day feel like something worth remembering."],
+  ["Please don’t ever become a quieter version of yourself just because I failed to choose my words properly."],
+  ["The universe doesn’t need fewer stars to become beautiful.","And I wouldn’t want a little less of you in mine."],
+  ["Still choosing every little thing that makes you Angel. 🤍"]
+ ]
+};
+</script>
+<script>
+(function(){
+var C=CONTENT,$=function(s){return document.querySelector(s)},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,S=[$('#s1'),$('#s2'),$('#s3')],ROM=['I','II','III'];
+var star='<svg width="100%" height="100%" viewBox="-100 -100 200 200" aria-hidden="true" style="overflow:visible"><use href="#star" x="-100" y="-100" width="200" height="200"/></svg>';
+function show(n){S.forEach(function(s,i){s.classList.toggle('on',i===n);s.setAttribute('aria-hidden',i!==n)})}
+/* dust + bokeh */
+var cv=$('#dust'),x=cv.getContext('2d'),P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;P=[];for(var i=0;i<(innerWidth<700?70:130);i++)P.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.2+.3,p:Math.random()*6,v:Math.random()*.08+.02,c:['#FFF4EA','#F6C9D3','#F3DDB2','#E8B4A0'][i%4]})}
+function dr(t){x.clearRect(0,0,cv.width,cv.height);P.forEach(function(s){if(!RM){s.y-=s.v;if(s.y<-5)s.y=cv.height+5}x.globalAlpha=RM?.7:.25+.6*Math.abs(Math.sin(t/1800+s.p));x.fillStyle=s.c;x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()});if(!RM)requestAnimationFrame(dr)}
+rs();dr(0);
+for(var i=0;i<14;i++){var d=document.createElement('div'),z=20+Math.random()*70;d.className='bk';d.style.cssText='left:'+Math.random()*100+'%;top:'+(45+Math.random()*55)+'%;width:'+z+'px;height:'+z+'px;filter:blur('+(2+i%5)+'px);background:'+['rgba(217,139,166,.14)','rgba(232,180,160,.11)','rgba(246,201,211,.09)','rgba(243,221,178,.08)'][i%4]+';animation-delay:-'+i*2+'s';document.body.insertBefore(d,$('#dust'))}
+/* act I */
+$('#line').textContent=C.act1.line;$('#hint').textContent=C.act1.hint;$('#lead').innerHTML=star;
+$('#lead').onclick=function(){var l=this;if(l.classList.contains('bloom'))return;l.classList.add('bloom');$('#flash').classList.add('on');setTimeout(function(){show(1);layout()},RM?0:1300);setTimeout(function(){$('#flash').classList.remove('on')},RM?20:1500)};
+/* act II */
+var btns=[],seen={},cur=-1;
+C.stars.forEach(function(s,i){var b=document.createElement('button');b.className='st';b.setAttribute('aria-label','Star '+ROM[i]+': '+s.title);b.style.setProperty('--d',(.8+i*.9)+'s');b.innerHTML=star+'<span class="num">'+ROM[i]+'</span>';b.onclick=function(){openS(i)};$('#stars').appendChild(b);btns.push(b)});
+function pos(){return innerWidth<700?[[.27,.17],[.73,.25],[.46,.4]]:[[.2,.3],[.5,.17],[.8,.31]]}
+function layout(){var p=pos(),W=innerWidth,H=innerHeight;btns.forEach(function(b,i){b.style.left=p[i][0]*100+'%';b.style.top=p[i][1]*100+'%'});var q=p.map(function(a){return [a[0]*W,a[1]*H]});$('#thread path').setAttribute('d','M'+q[0]+' Q'+(q[0][0]+q[1][0])/2+' '+(Math.min(q[0][1],q[1][1])-50)+' '+q[1]+' T'+q[2])}
+function openS(i){if(cur===i){closeS();return}cur=i;seen[i]=1;btns.forEach(function(b,j){b.classList.toggle('active',j===i)});btns[i].classList.add('lit');var p=$('#panel');p.classList.remove('show');void p.offsetWidth;$('#pt').textContent=C.stars[i].title;var px=$('#px');px.textContent='';C.stars[i].text.split('\n\n').forEach(function(t){var q=document.createElement('p');q.textContent=t;px.appendChild(q)});p.scrollTop=0;p.classList.add('show');if(Object.keys(seen).length===3)$('#next').classList.add('show')}
+function closeS(){cur=-1;$('#panel').classList.remove('show');btns.forEach(function(b){b.classList.remove('active')})}
+addEventListener('keydown',function(e){if(e.key==='Escape')closeS()});
+addEventListener('resize',function(){rs();layout();if(RM)dr(0)});layout();
+/* act III */
+var fin=$('#fin');C.final.forEach(function(b,i){var d=document.createElement('div');d.className='beat'+(i===C.final.length-1?' last':'');b.forEach(function(t){var p=document.createElement('p');p.className='fl';p.textContent=t;d.appendChild(p)});fin.appendChild(d)});
+$('#next').onclick=function(){closeS();show(2);$('#dawn').classList.add('on');setTimeout(function(){$('#tt').classList.add('in')},3500);var bs=document.querySelectorAll('.beat'),t=5500;Array.prototype.forEach.call(bs,function(b,i){setTimeout(function(){if(i)bs[i-1].classList.remove('in');b.classList.add('in')},t);t+=2800+b.textContent.length*38});setTimeout(function(){$('#replay').classList.add('show')},t+2000)};
+$('#replay').onclick=function(){location.reload()};
+})();
+</script>
+</body>
+</html>
